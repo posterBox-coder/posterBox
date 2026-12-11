@@ -1,11 +1,14 @@
 import { Tabs } from 'expo-router';
 import { Platform, Pressable, type PressableProps, StyleSheet } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import TabIcon from '@/components/ui/TabIcon';
 import { useTheme } from '@/hooks/use-theme';
 
 export default function TabsLayout() {
   const theme = useTheme();
+  const insets = useSafeAreaInsets();
+  const navigationInset = Platform.OS === 'android' ? insets.bottom : 0;
 
   return (
     <Tabs
@@ -21,7 +24,8 @@ export default function TabsLayout() {
             backgroundColor: theme.background,
             alignItems: 'center',
             flexDirection: 'row',
-            
+            height: (Platform.OS === 'ios' ? 88 : 60) + navigationInset,
+            paddingBottom: (Platform.OS === 'ios' ? 24 : 10) + navigationInset,
           },
         ],
       }}>
@@ -84,8 +88,6 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 25,
     borderTopWidth: 1,
     // elevation: 16,
-    height: Platform.OS === 'ios' ? 88 : 60,
-    paddingBottom: Platform.OS === 'ios' ? 24 : 10,
     // shadowColor: Palette.cardShadow,
     // shadowOffset: { width: 0, height: -4 },
     // shadowOpacity: 0.08,
